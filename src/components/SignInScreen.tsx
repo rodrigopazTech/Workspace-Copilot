@@ -43,16 +43,17 @@ export const SignInScreen: React.FC<SignInScreenProps> = ({
   const [isLegalModalOpen, setIsLegalModalOpen] = useState(false);
   const [legalModalTab, setLegalModalTab] = useState<'privacy' | 'terms'>('privacy');
 
-  // Check URL on mount for direct verification links (e.g. #privacy or #terms)
+  // Check URL on mount for direct verification links (e.g. #privacy, /privacy, or #terms, /terms)
   useEffect(() => {
     const hash = window.location.hash.toLowerCase();
+    const pathname = window.location.pathname.toLowerCase();
     const params = new URLSearchParams(window.location.search);
     const viewParam = params.get('view') || params.get('legal');
 
-    if (hash === '#privacy' || viewParam === 'privacy') {
+    if (hash === '#privacy' || viewParam === 'privacy' || pathname.includes('privacy')) {
       setLegalModalTab('privacy');
       setIsLegalModalOpen(true);
-    } else if (hash === '#terms' || viewParam === 'terms') {
+    } else if (hash === '#terms' || viewParam === 'terms' || pathname.includes('terms')) {
       setLegalModalTab('terms');
       setIsLegalModalOpen(true);
     }
@@ -637,28 +638,38 @@ export const SignInScreen: React.FC<SignInScreenProps> = ({
 
       {/* Public Legal Footer Required for Google OAuth Verification */}
       <footer className="border-t border-slate-200/80 bg-white/80 backdrop-blur-xs py-8 px-4 text-center text-xs text-slate-500 space-y-4">
-        <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-center gap-4 sm:gap-8 font-medium">
-          <button
-            type="button"
-            onClick={() => openLegal('privacy')}
-            className="text-slate-600 hover:text-blue-600 transition cursor-pointer underline underline-offset-2"
+        <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-center gap-3 sm:gap-6 font-medium text-xs">
+          <a
+            href="/privacy.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-slate-600 hover:text-blue-600 transition underline underline-offset-2"
           >
             Política de Privacidad
-          </button>
+          </a>
+          <span className="text-slate-300">•</span>
+          <a
+            href="/terms.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-slate-600 hover:text-blue-600 transition underline underline-offset-2"
+          >
+            Términos y Condiciones
+          </a>
           <span className="text-slate-300">•</span>
           <button
             type="button"
-            onClick={() => openLegal('terms')}
-            className="text-slate-600 hover:text-blue-600 transition cursor-pointer underline underline-offset-2"
+            onClick={() => openLegal('privacy')}
+            className="text-slate-500 hover:text-blue-600 transition cursor-pointer"
           >
-            Términos y Condiciones del Servicio
+            (Ver en modal)
           </button>
           <span className="text-slate-300">•</span>
           <a
             href="mailto:contactorodrigopaz@gmail.com"
             className="text-slate-600 hover:text-blue-600 transition underline underline-offset-2"
           >
-            Soporte: contactorodrigopaz@gmail.com
+            Contacto: contactorodrigopaz@gmail.com
           </a>
         </div>
 
