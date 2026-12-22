@@ -278,3 +278,16 @@ Google solicita un video en YouTube (puede ser oculto/unlisted) demostrando:
 <div align="center">
   <sub>Construido con pasión para potenciar la productividad en Google Workspace.</sub>
 </div>
+
+## Portfolio walkthrough
+
+To review the architecture without signing in, follow the request path through `src/server/api.ts`, the tool definitions in `src/server/gemini.ts`, and Google OAuth scopes in `src/services/auth.ts`. For live testing, configure a Gemini key and a dedicated Google test account with sample documents. Ask the assistant to find the sample file, then ask it to prepare a draft. Verify the source link and draft locally before sending anything.
+
+```sh
+npm ci
+npm run lint
+npm run build
+npm run dev
+```
+
+The lockfile aligns esbuild with the Vite peer dependency. A production build does not exercise external Google Workspace calls.
